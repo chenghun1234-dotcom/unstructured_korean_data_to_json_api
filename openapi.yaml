@@ -4,8 +4,9 @@ info:
   description: Convert unstructured Korean text (receipts, business info, memos) into structured JSON objects. Optimized for 0-latency and zero-operating costs.
   version: 1.0.0
 servers:
-  - url: https://unstructured-korean-to-json.your-subdomain.workers.dev
+  - url: https://unstructured-korean-to-json.wpbb1004.workers.dev
     description: Production Server
+
 paths:
   /api:
     post:
