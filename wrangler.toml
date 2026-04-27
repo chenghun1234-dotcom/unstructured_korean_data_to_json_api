@@ -1,0 +1,12 @@
+name = "unstructured-korean-to-json"
+main = "src/index.js"
+compatibility_date = "2024-04-27"
+
+[ai]
+binding = "AI"
+
+[site]
+bucket = "./public"
+
+[observability]
+enabled = true

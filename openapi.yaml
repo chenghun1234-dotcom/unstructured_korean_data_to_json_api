@@ -1,0 +1,42 @@
+openapi: 3.0.0
+info:
+  title: KR-Data-to-JSON API
+  description: Convert unstructured Korean text (receipts, business info, memos) into structured JSON objects. Optimized for 0-latency and zero-operating costs.
+  version: 1.0.0
+servers:
+  - url: https://unstructured-korean-to-json.your-subdomain.workers.dev
+    description: Production Server
+paths:
+  /api:
+    post:
+      summary: Extract JSON from Korean text
+      operationId: extractJson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  description: Unstructured Korean text to process
+                  example: "(주)비즈니스솔루션 사업자번호 1234567890 대표자 홍길동 2024-04-27 15,000원 결제완료"
+      responses:
+        '200':
+          description: Successfully extracted JSON
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  company_name: "(주)비즈니스솔루션"
+                  business_number: "123-45-67890"
+                  representative: "홍길동"
+                  date: "2024-04-27"
+                  amount: 15000
+                  status: "결제완료"
+        '400':
+          description: Invalid input
+        '500':
+          description: Server error or AI failure

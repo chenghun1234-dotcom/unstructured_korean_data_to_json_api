@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KR-Data-to-JSON | AI 기반 비구조화 데이터 정형화</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    
+    <nav>
+        <div class="logo">KR-Data-to-JSON</div>
+        <div class="links">
+            <a href="#demo">데모</a>
+            <a href="#api">API 문서</a>
+            <a href="https://rapidapi.com" class="btn-primary">RapidAPI에서 보기</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="gradient-text">비구조화 한국어 데이터를<br>단 0.5초 만에 JSON으로.</h1>
+        <p class="subtitle">영수증, 사업자 정보, 메모, 카톡 대화 등 어떤 텍스트도 완벽하게 추출합니다. <br> Cloudflare Workers AI 기반의 초저지연, 제로 운영비 API 솔루션.</p>
+        <div class="header-cta">
+            <a href="#demo" class="btn-glow">지금 시작하기</a>
+        </div>
+    </header>
+
+    <section id="demo" class="glass-section">
+        <div class="section-header">
+            <h2>Interactive Demo</h2>
+            <p>이미지를 업로드하거나 직접 텍스트를 입력해보세요.</p>
+        </div>
+
+        <div class="demo-container">
+            <div class="input-area">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('text')">텍스트 입력</button>
+                    <button class="tab-btn" onclick="switchTab('ocr')">OCR (이미지-to-JSON)</button>
+                </div>
+                
+                <div id="text-input-view" class="tab-content">
+                    <textarea id="raw-text" placeholder="여기에 비구조화된 한국어 텍스트를 입력하세요...&#10;예: (주)테스트컴퍼니 사업자번호 1234567890 대표자 홍길동 합계 15000원"></textarea>
+                </div>
+
+                <div id="ocr-input-view" class="tab-content hidden">
+                    <div class="drop-zone" id="drop-zone">
+                        <input type="file" id="file-input" hidden accept="image/*">
+                        <span>이미지를 드래그하거나 클릭하여 업로드</span>
+                        <p id="ocr-status"></p>
+                    </div>
+                </div>
+
+                <button id="extract-btn" class="btn-submit">JSON 추출하기</button>
+            </div>
+
+            <div class="output-area">
+                <div class="output-header">
+                    <span>Result JSON</span>
+                    <button onclick="copyJson()" class="btn-copy">Copy</button>
+                </div>
+                <pre id="json-output">{ "status": "waiting" }</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="grid-section">
+        <div class="card">
+            <div class="icon">💰</div>
+            <h3>Zero Operating Cost</h3>
+            <p>Cloudflare Neurons 무료 티어를 활용하여 운영비 0원을 달성했습니다.</p>
+        </div>
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Ultra Low Latency</h3>
+            <p>인프라 통합형 AI 모델로 외부 API 호출 없이 서버 내부에서 즉시 처리됩니다.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔍</div>
+            <h3>Advanced Post-processing</h3>
+            <p>Regex 엔진이 사업자번호, 금액 등을 한국 실정에 맞게 자동 교정합니다.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 KR-Data-to-JSON API. Built for B2B API Marketplace.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

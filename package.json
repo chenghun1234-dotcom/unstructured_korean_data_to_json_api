@@ -1,0 +1,13 @@
+{
+  "name": "unstructured-korean-to-json",
+  "version": "1.0.0",
+  "description": "Premium API for converting unstructured Korean text to structured JSON via Workers AI",
+  "main": "src/index.js",
+  "devDependencies": {
+    "wrangler": "^3.50.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}
