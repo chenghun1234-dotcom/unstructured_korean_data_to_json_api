@@ -1,4 +1,4 @@
-name = "unstructured-korean-to-json"
+name = "unstructuredkorean"
 main = "src/index.js"
 compatibility_date = "2024-04-27"
 
